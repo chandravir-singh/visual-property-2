@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Property Stories | Professional Property Photography & Videography</title>
+    <style>
+        :root {
+            --primary: #2a5c8b;
+            --secondary: #e8b759;
+            --dark: #1a2a3a;
+            --light: #f8f9fa;
+            --accent: #d94e41;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+        
+        @font-face {
+            font-family: 'Montserrat';
+            src: url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+        }
+        
+        header {
+            background-color: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            background-color: rgba(255,255,255,0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(26, 42, 58, 0.7), rgba(26, 42, 58, 0.7)), url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--secondary);
+            border-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--dark);
+        }
+        
+        .section {
+            padding: 100px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .section-title .subtitle {
+            display: inline-block;
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+        
+        .service-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .service-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+        
+        .service-features {
+            margin-bottom: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .feature-icon {
+            color: var(--secondary);
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .about {
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about:before {
+            content: '';
+            position: absolute;
+            width: 40%;
+            height: 100%;
+            background-color: var(--primary);
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-text {
+            color: white;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .stat-item h3 {
+            font-size: 42px;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .stat-item p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .portfolio {
+            background-color: var(--light);
+        }
+        
+        .portfolio-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            margin: 0 10px 10px 0;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-item {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .portfolio-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .portfolio-item:hover:before {
+            opacity: 1;
+        }
+        
+        .portfolio-caption {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            transition: bottom 0.3s;
+        }
+        
+        .portfolio-item:hover .portfolio-caption {
+            bottom: 0;
+        }
+        
+        .portfolio-caption h3 {
+            margin-bottom: 5px;
+        }
+        
+        .portfolio-caption p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .testimonials {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonials .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-item {
+            padding: 0 20px;
+        }
+        
+        .testimonial-text {
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+        
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .process {
+            background-color: white;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            counter-reset: process-counter;
+        }
+        
+        .process-step {
+            position: relative;
+            padding: 30px;
+            background-color: var(--light);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+        }
+        
+        .process-step:before {
+            counter-increment: process-counter;
+            content: counter(process-counter);
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .process-step h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .process-step p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p {
+            color: #666;
+            font-size: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42, 92, 139, 0.1);
+        }
+        
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 5% 30px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-col p {
+            opacity: 0.8;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 50px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about:before {
+                width: 100%;
+                height: 40%;
+            }
+            
+            .about-img {
+                order: -1;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .btn-group {
+                display: flex;
+                flex-direction: column;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .section {
+                padding: 70px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <div class="navbar">
+            <div class="logo">
+                <span class="logo-icon">📷</span>
+                <span>Visual Property Stories</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Transforming Properties Into Visual Narratives</h1>
+            <p>We create high-quality photography and videography that captures the essence of your property, telling its unique story through compelling visuals that represent you and your brand perfectly.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn">Get Started</a>
+                <a href="#portfolio" class="btn btn-outline">View Our Work</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section" id="services">
+        <div class="section-title">
+            <span class="subtitle">WHAT WE OFFER</span>
+            <h2>Our Property Visual Services</h2>
+            <p>Comprehensive visual solutions tailored for real estate professionals, property developers, and hospitality brands.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2');"></div>
+                <div class="service-content">
+                    <h3>Professional Property Photography</h3>
+                    <p>Stunning high-resolution images that showcase your property in its best light, highlighting key features and creating emotional appeal.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>High-resolution DSLR photography</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Perfectly composed shots</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Professional editing & retouching</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1570129477498-45c003edd58b');"></div>
+                <div class="service-content">
+                    <h3>Cinematic Property Videos</h3>
+                    <p>Engaging video tours that bring properties to life with smooth camera movements, professional editing, and atmospheric music.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>4K Ultra HD resolution</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Drone footage (where applicable)</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Professional color grading</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6');"></div>
+                <div class="service-content">
+                    <h3>Virtual Tours & Matterport</h3>
+                    <p>Interactive 3D virtual tours that allow potential buyers to explore every corner of your property from anywhere in the world.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>360° immersive experiences</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Floor plan integration</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Branded presentation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750');"></div>
+                <div class="service-content">
+                    <h3>Twilight & Night Photography</h3>
+                    <p>Dramatic twilight shots that showcase properties in the magical "blue hour" with perfect interior and exterior lighting balance.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Perfectly timed golden hour shots</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Professional light painting</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Enhanced HDR processing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688');"></div>
+                <div class="service-content">
+                    <h3>Aerial Photography & Drone Videos</h3>
+                    <p>Breathtaking aerial perspectives that showcase the property within its surroundings and highlight unique features.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>FAA licensed drone operation</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>4K aerial footage</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Neighborhood context shots</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-img" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c');"></div>
+                <div class="service-content">
+                    <h3>Luxury Real Estate Marketing</h3>
+                    <p>Premium visual packages for high-end properties including magazine-style photography, coffee table books, and bespoke marketing materials.</p>
+                    <div class="service-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Editorial-style photography</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Lifestyle imagery</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✓</span>
+                            <span>Custom marketing materials</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Why Choose Visual Property Stories</h2>
+                <p>With over a decade of experience in property photography and videography, we understand how to capture spaces in ways that tell compelling stories and create emotional connections with potential buyers.</p>
+                <p>Our team of certified professionals combines technical expertise with artistic vision to deliver visuals that not only showcase properties but elevate them, helping you stand out in competitive markets.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>2,500+</h3>
+                        <p>Properties Photographed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Client Satisfaction Rate</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>24</h3>
+                        <p>Hours Average Delivery</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>15</h3>
+                        <p>Industry Awards</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115" alt="Photographer working">
+            </div>
+        </div>
+    </section>
+    
+    <section class="section portfolio" id="portfolio">
+        <div class="section-title">
+            <span class="subtitle">OUR WORK</span>
+            <h2>Property Portfolio</h2>
+            <p>Explore our recent projects showcasing different property types and visual styles we've created for our clients.</p>
+        </div>
+        
+        <div class="portfolio-filter">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="residential">Residential</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="luxury">Luxury</button>
+            <button class="filter-btn" data-filter="aerial">Aerial</button>
+        </div>
+        
+        <div class="portfolio-grid">
+            <div class="portfolio-item" data-category="residential" style="background-image: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914');">
+                <div class="portfolio-caption">
+                    <h3>Modern Suburban Home</h3>
+                    <p>Residential Photography</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="luxury" style="background-image: url('https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6');">
+                <div class="portfolio-caption">
+                    <h3>Waterfront Luxury Estate</h3>
+                    <p>Luxury Package</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="commercial" style="background-image: url('https://images.unsplash.com/photo-1493809842364-78817add7ffb');">
+                <div class="portfolio-caption">
+                    <h3>Downtown Office Space</h3>
+                    <p>Commercial Photography</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="aerial" style="background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688');">
+                <div class="portfolio-caption">
+                    <h3>Countryside Estate</h3>
+                    <p>Aerial Photography</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="residential" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750');">
+                <div class="portfolio-caption">
+                    <h3>Urban Condominium</h3>
+                    <p>Twilight Photography</p>
+                </div>
+            </div>
+            
+            <div class="portfolio-item" data-category="luxury" style="background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d');">
+                <div class="portfolio-caption">
+                    <h3>Hillside Villa</h3>
+                    <p>Luxury Video Tour</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section testimonials">
+        <div class="section-title">
+            <span class="subtitle">TESTIMONIALS</span>
+            <h2>What Our Clients Say</h2>
+            <p>Don't just take our word for it - hear from some of our satisfied clients.</p>
+        </div>
+        
+        <div class="testimonial-slider">
+            <div class="testimonial-item">
+                <div class="testimonial-text">
+                    "Visual Property Stories completely transformed how we market our listings. Their photography consistently gets more engagement and leads than anything we've used before. The quality is exceptional and they truly understand how to showcase a property's best features."
+                </div>
+                <div class="testimonial-author">
+                    <div class="author-img">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Sarah Johnson">
+                    </div>
+                    <div class="author-info">
+                        <h4>Sarah Johnson</h4>
+                        <p>Broker, Elite Realty Group</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section process" id="process">
+        <div class="section-title">
+            <span class="subtitle">OUR PROCESS</span>
+            <h2>How We Work</h2>
+            <p>Our streamlined process ensures a smooth experience from booking to final delivery.</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <h3>Consultation & Booking</h3>
+                <p>We discuss your property, goals, and specific requirements to tailor our approach to your needs.</p>
+            </div>
+            
+            <div class="process-step">
+                <h3>Pre-Shoot Planning</h3>
+                <p>Our team prepares equipment and develops a shot list based on your property's unique features.</p>
+            </div>
+            
+            <div class="process-step">
+                <h3>On-Site Photography</h3>
+                <p>We conduct the shoot with professional equipment and lighting to capture your property at its best.</p>
+            </div>
+            
+            <div class="process-step">
+                <h3>Editing & Enhancement</h3>
+                <p>Images are professionally edited for optimal brightness, color balance, and appeal.</p>
+            </div>
+            
+            <div class="process-step">
+                <h3>Delivery & Feedback</h3>
+                <p>You receive your high-resolution images within 24 hours for review and use in your marketing.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section contact" id="contact">
+        <div class="section-title">
+            <span class="subtitle">GET IN TOUCH</span>
+            <h2>Ready to Transform Your Property Listings?</h2>
+            <p>Contact us today to discuss your project or schedule a shoot.</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <h4>Our Studio</h4>
+                            <p>123 Visual Lane, Suite 400<br>Photography District, CA 90210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <h4>Email Us</h4>
+                            <p>hello@visualpropertystories.com<br>bookings@visualpropertystories.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <h4>Call Us</h4>
+                            <p>+1 (555) 123-4567<br>Mon-Fri: 8am-6pm</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Follow Our Work</h3>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🎬</a>
+                    <a href="#">🔗</a>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form>
+                    <div class="form-row">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <input type="text" placeholder="Subject">
+                    <select required>
+                        <option value="">Select Service</option>
+                        <option>Property Photography</option>
+                        <option>Property Videography</option>
+                        <option>Virtual Tours</option>
+                        <option>Aerial Photography</option>
+                        <option>Twilight Photography</option>
+                        <option>Luxury Marketing Package</option>
+                        <option>Other</option>
+                    </select>
+                    <textarea placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>Visual Property Stories</h3>
+                <p>Transforming properties into visual narratives through exceptional photography and videography services tailored for the real estate industry.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Property Photography</a></li>
+                    <li><a href="#">Property Videography</a></li>
+                    <li><a href="#">Virtual Tours</a></li>
+                    <li><a href="#">Aerial Photography</a></li>
+                    <li><a href="#">Twilight Photography</a></li>
+                    <li><a href="#">Luxury Marketing</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive tips on property marketing and special offers.</p>
+                <form>
+                    <input type="email" placeholder="Your Email" style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 4px; border: 1px solid #444;">
+                    <button type="submit" class="btn" style="margin-top: 10px; width: 100%; padding: 10px;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Visual Property Stories. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Simple filter functionality for portfolio
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
